@@ -84,6 +84,25 @@
     var h=d.querySelector(location.hash+'.pcard'); if(h) setCard(h.querySelector('.pcard__head'),true);
   }
 
+  // Contact form -> composes an email (no backend)
+  var f=d.getElementById('cform'), note=d.getElementById('cformNote');
+  if(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=function(n){return (f.elements[n].value||'').trim();};
+      var ok=true;
+      ['name','email','msg'].forEach(function(n){
+        var bad=!v(n)||(n==='email'&&!/^\S+@\S+\.\S+$/.test(v(n)));
+        f.elements[n].classList.toggle('invalid',bad); if(bad) ok=false;
+      });
+      if(!ok){ note.textContent='Please fill in your name, a valid email and a short message.'; return; }
+      var subject='Portfolio enquiry: '+v('topic');
+      var body='Hello Nitish,\n\n'+v('msg')+'\n\n— '+v('name')+(v('org')?'\n'+v('org'):'')+'\n'+v('email');
+      location.href='mailto:nverma@bt.iitr.ac.in?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      note.textContent='Your email app should now open with the message ready. If it does not, write to nverma@bt.iitr.ac.in directly.';
+    });
+  }
+
   // Back to top
   var tt=d.getElementById('toTop');
   tt.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });

@@ -107,5 +107,23 @@
   var tt=d.getElementById('toTop');
   tt.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
 
+  // Case study library: search + industry filter
+  var q=d.getElementById('libq');
+  if(q){
+    var cards=[].slice.call(d.querySelectorAll('.lc')), btns=[].slice.call(d.querySelectorAll('.lib__f button')), ind='All', count=d.getElementById('libn');
+    var apply=function(){
+      var term=q.value.trim().toLowerCase(), n=0;
+      cards.forEach(function(c){
+        var show=(ind==='All'||c.getAttribute('data-ind')===ind)&&c.getAttribute('data-q').indexOf(term)>-1;
+        c.hidden=!show; if(show) n++;
+      });
+      count.textContent=n?n+(n===1?' project':' projects'):'No projects match. Try another word or filter.';
+    };
+    q.addEventListener('input',apply);
+    btns.forEach(function(b){ b.addEventListener('click',function(){
+      ind=b.getAttribute('data-f'); btns.forEach(function(x){x.setAttribute('aria-pressed',x===b);}); apply();
+    }); });
+  }
+
   var y=d.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
 })();
